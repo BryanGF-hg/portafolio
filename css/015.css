@@ -1,0 +1,146 @@
+/* =========================================================
+   REJILLA ESTÁTICA DE RESERVA
+   ---------------------------------------------------------
+   Visible por defecto dentro del .carousel-wrapper.
+   Cuando el carrusel 3D arranca correctamente, el JS añade
+   .carousel-3d-ready en <html> y la reserva se oculta.
+   Si el 3D falla (CDN bloqueado, sin WebGL, red del instituto),
+   esta rejilla es lo que el reclutador ve: proyectos de verdad,
+   no un rectángulo negro.
+   PEGAR AL FINAL DE portafolio/css/013.css
+   ========================================================= */
+
+.proyectos-reserva {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 40px 20px;
+  list-style: none;
+  position: relative;
+  z-index: 2;
+}
+
+.proyectos-reserva .pr-card {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(168, 230, 207, 0.18);
+  border-radius: 14px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.proyectos-reserva .pr-card:hover,
+.proyectos-reserva .pr-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: #FF8A3D;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  outline: none;
+}
+
+.proyectos-reserva .pr-img {
+  aspect-ratio: 16 / 10;
+  background: #1A1F1C center/cover no-repeat;
+  display: block;
+  width: 100%;
+}
+.proyectos-reserva .pr-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  loading: lazy;
+}
+
+.proyectos-reserva .pr-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.proyectos-reserva .pr-title {
+  margin: 0;
+  font-family: 'Victor Mono', ui-monospace, monospace;
+  font-size: 18px;
+  font-weight: 700;
+  color: #A8E6CF;
+}
+.proyectos-reserva .pr-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.proyectos-reserva .pr-tag {
+  font-family: 'Victor Mono', ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(168, 230, 207, 0.12);
+  color: #A8E6CF;
+}
+.proyectos-reserva .pr-desc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(246, 244, 239, 0.75);
+  margin: 4px 0 10px;
+  flex: 1;
+}
+.proyectos-reserva .pr-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Victor Mono', ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #FF8A3D;
+  margin-top: auto;
+}
+.proyectos-reserva .pr-cta::after { content: '→'; transition: transform .2s ease; }
+.proyectos-reserva .pr-card:hover .pr-cta::after { transform: translateX(4px); }
+
+/* --- Breakpoints --- */
+@media (max-width: 900px) {
+  .proyectos-reserva { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .proyectos-reserva { grid-template-columns: 1fr; padding: 24px 16px; }
+}
+
+/* =========================================================
+   TOGGLE ENTRE RESERVA Y 3D
+   ---------------------------------------------------------
+   Por defecto: se ve la reserva, se oculta el stage 3D.
+   Si el JS carga el 3D con éxito, añade .carousel-3d-ready
+   en <html> y se invierte.
+   ========================================================= */
+
+/* Por defecto: reserva visible, stage 3D oculto */
+#carouselStage { display: none; }
+.proyectos-reserva { display: grid; }
+
+/* Cuando el 3D está listo: stage visible, reserva oculta */
+html.carousel-3d-ready #carouselStage { display: block; }
+html.carousel-3d-ready .proyectos-reserva { display: none; }
+
+/* El panel lateral (título, descripción, dots) solo tiene
+   sentido con el 3D: ocúltalo si el 3D no cargó */
+html:not(.carousel-3d-ready) #panelInner,
+html:not(.carousel-3d-ready) #dots,
+html:not(.carousel-3d-ready) #btnNext,
+html:not(.carousel-3d-ready) #btnPrev { display: none; }
+
+/* Accesibilidad: respeta prefers-reduced-motion
+   forzando la reserva estática */
+@media (prefers-reduced-motion: reduce) {
+  #carouselStage { display: none !important; }
+  .proyectos-reserva { display: grid !important; }
+  html:not(.carousel-3d-ready) #panelInner,
+  html:not(.carousel-3d-ready) #dots,
+  html:not(.carousel-3d-ready) #btnNext,
+  html:not(.carousel-3d-ready) #btnPrev { display: none !important; }
+}
